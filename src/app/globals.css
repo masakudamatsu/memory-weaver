@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-off-black: #111111; /* https://www.linkedin.com/pulse/say-goodbye-pure-black-white-ui-design-mohammad-mosharrof-hossain */
+  --color-off-white: #e8e8e8; /* https://tangledweb.xyz/good-article-and-important-f251b70545de */
+  --spacing-header: var(--header-height);
+}
+
+/* CSS Resest */
+@layer base {
+  /* Header height */
+  :root {
+    --header-height: 0;
+  }
+  /* https://www.joshwcomeau.com/css/custom-css-reset/ */
+  address,
+  figcaption,
+  p {
+    overflow-wrap: break-word; /* Wrap long text like URLs */
+    text-wrap: pretty; /* Avoid orphans (ie. one word in the last line of a paragraph) */
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word; /* Wrap long text like URLs */
+    text-wrap: balance; /* Avoid two few words in the last line of a heading: see https://css-tricks.com/almanac/properties/t/text-wrap-style/ */
+  }
+  @layer utilities {
+    /* Prevent iPhone in landscape orientation from enlarging text: see https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/ */
+    .text-size-adjust-none {
+      -moz-text-size-adjust: none;
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+    }
+  }
+}
